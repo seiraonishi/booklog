@@ -1,5 +1,5 @@
 import { getBooks } from "@/app/lib/books";
-import { BookCard } from "@/app/books/components/book_card";
+import { BookCard } from "@/app/books/components/BookCard";
 
 export default async function BooksPage() {
   const books = await getBooks();

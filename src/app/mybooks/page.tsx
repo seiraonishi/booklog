@@ -1,8 +1,9 @@
 import { getBooks } from "@/app/lib/books";
-import { BookCard } from "@/app/books/components/book_card";
+import { BookCard } from "@/app/books/components/BookCard";
 
 export default async function BooksPage() {
   const books = await getBooks();
+  const ownedBooks = books.filter((book) => book.owned);
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -12,12 +13,12 @@ export default async function BooksPage() {
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
+        {ownedBooks.map((book) => (
+  <BookCard key={book.id} book={book} variant="shelf" />
+  ))}
       </div>
 
-      {books.length === 0 ? (
+      {ownedBooks.length === 0 ? (
         <p className="mt-6 text-sm text-neutral-600">まだ本がありません</p>
       ) : null}
     </div>

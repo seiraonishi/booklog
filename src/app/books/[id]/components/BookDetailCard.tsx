@@ -1,14 +1,16 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Star, Pencil } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 type Props = {
+  id: string;
   title: string;
   author?: string | null;
 };
 
-export default function BookDetailCard({ title, author }: Props) {
+export default function BookDetailCard({ id,title, author }: Props) {
   // ✅ いまは仮state（あとでDBに繋ぐ）
   const [statusLabel] = useState<"未読" | "読書中" | "読了">("読書中");
   const [isFavorite, setIsFavorite] = useState(false);
@@ -17,7 +19,15 @@ export default function BookDetailCard({ title, author }: Props) {
   );
 
   return (
-    <div className="mx-auto max-w-md rounded-lg border border-neutral-300 bg-white p-6">
+    <div className="relative mx-auto max-w-md rounded-lg border border-neutral-300 bg-white p-6">
+      <Link
+  href={`/books/${id}/edit`}
+  className="absolute right-3 top-3 rounded-full p-2"
+  aria-label="編集"
+>
+  <Pencil size={18} className="text-neutral-500" />
+</Link>
+
       {/* 基本情報 */}
       <div>
         <p className="text-xs text-neutral-500">タイトル</p>
@@ -47,7 +57,7 @@ export default function BookDetailCard({ title, author }: Props) {
             type="button"
             onClick={() => setIsFavorite((v) => !v)}
             aria-label={isFavorite ? "お気に入り解除" : "お気に入りに追加"}
-            className="rounded p-1 hover:bg-neutral-50"
+            className="rounded p-1 "
           >
             <Star
               size={20}

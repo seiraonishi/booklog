@@ -38,7 +38,7 @@ export default async function BookDetailPage({ params }: Props) {
         <div className="w-24" />
       </div>
 
-      <BookDetailCard title={book.title} author={book.author ?? null} />
+      <BookDetailCard id={book.id} title={book.title} author={book.author ?? null} />
     </div>
   );
 }

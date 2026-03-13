@@ -1,7 +1,7 @@
 "use client";
 
 import type { Book } from "@/app/lib/books";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Star } from "lucide-react";
 import Link from "next/link";
 
